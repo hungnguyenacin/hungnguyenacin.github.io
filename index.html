@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hung Duy Nguyen | Academic Homepage</title>
+<style>
+:root{
+  --text:#222;
+  --muted:#6b6b6b;
+  --link:#1a5fb4;
+  --border:#e6e6e6;
+  --bg:#ffffff;
+  --accent:#b1502f;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  color:var(--text);
+  background:var(--bg);
+  font-size:16px;
+  line-height:1.6;
+}
+a{color:var(--link);text-decoration:none;}
+a:hover{text-decoration:underline;}
+
+.topbar{border-bottom:1px solid var(--border);position:sticky;top:0;background:#fff;z-index:100;}
+.topbar-inner{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;max-width:1040px;margin:0 auto;}
+.brand{font-weight:700;letter-spacing:1px;font-size:16px;border-bottom:2px solid var(--text);padding-bottom:4px;}
+.topnav{display:flex;gap:22px;}
+.topnav a{font-size:14px;color:var(--text);font-weight:500;}
+.topnav a:hover{color:var(--link);text-decoration:none;border-bottom:2px solid var(--link);}
+.menu-toggle{display:none;background:none;border:none;font-size:22px;cursor:pointer;}
+
+.layout{display:flex;gap:48px;padding:40px 24px;max-width:1040px;margin:0 auto;align-items:flex-start;}
+.sidebar{flex:0 0 230px;position:sticky;top:80px;}
+.avatar{
+  width:150px;height:150px;border-radius:50%;
+  background:linear-gradient(135deg,var(--link),var(--accent));
+  color:#fff;display:flex;align-items:center;justify-content:center;
+  font-size:46px;font-weight:700;letter-spacing:1px;margin:0 auto 16px;
+  overflow:hidden;
+}
+.avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%;}
+.sidebar h1{font-size:19px;text-align:center;margin-bottom:4px;}
+.sidebar .tagline{text-align:center;font-size:13px;color:var(--muted);font-style:italic;margin-bottom:18px;}
+.sidebar hr{border:none;border-top:1px solid var(--border);margin:16px 0;}
+.info-list{list-style:none;font-size:13.5px;}
+.info-list li{display:flex;align-items:flex-start;gap:8px;padding:6px 0;color:var(--text);}
+.info-list li .ic{flex:0 0 16px;color:var(--muted);}
+.info-list li.placeholder{color:#a33;}
+
+main.content{flex:1;min-width:0;}
+section{margin-bottom:56px;}
+section h2{
+  font-size:22px;border-bottom:1px solid var(--border);padding-bottom:10px;margin-bottom:20px;
+}
+.bullets{list-style:disc;padding-left:22px;margin-bottom:10px;}
+.bullets li{margin-bottom:10px;}
+.note{
+  font-size:12.5px;color:#a33;background:#fdf1f1;border:1px dashed #d99;
+  padding:8px 12px;margin-bottom:16px;
+}
+
+.pub-year-heading{font-size:15px;font-weight:700;color:var(--accent);margin:22px 0 10px;letter-spacing:0.5px;}
+.pub-item{display:flex;gap:16px;padding:14px 0;border-bottom:1px solid var(--border);}
+.pub-item:last-child{border-bottom:none;}
+.pub-thumb{
+  flex:0 0 64px;height:64px;border-radius:6px;overflow:hidden;
+}
+.pub-thumb img{width:100%;height:100%;object-fit:cover;display:block;}
+.pub-thumb.has-img{border:1px solid var(--border);background:#fafafa;}
+.pub-main h3{font-size:15.5px;font-weight:600;margin-bottom:4px;line-height:1.4;}
+.pub-main .authors{font-size:13px;color:var(--text);margin-bottom:2px;}
+.pub-main .authors b{font-weight:700;}
+.pub-main .venue{font-size:12.5px;color:var(--muted);font-style:italic;margin-bottom:8px;}
+.pub-link{
+  display:inline-block;font-size:11px;font-weight:600;letter-spacing:0.5px;
+  border:1px solid var(--link);color:var(--link);padding:3px 10px;border-radius:14px;
+}
+.pub-link:hover{background:var(--link);color:#fff;text-decoration:none;}
+
+.scroll-list{max-height:230px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#ccc transparent;}
+.scroll-list::-webkit-scrollbar{width:7px;}
+.scroll-list::-webkit-scrollbar-track{background:transparent;}
+.scroll-list::-webkit-scrollbar-thumb{background:#ccc;border-radius:4px;}
+.scroll-list::-webkit-scrollbar-thumb:hover{background:#aaa;}
+
+.awards-list{list-style:none;}
+.awards-list li{display:flex;gap:14px;padding:10px 14px 10px 0;border-bottom:1px solid var(--border);font-size:14px;}
+.awards-list li:last-child{border-bottom:none;}
+.awards-list .yr{flex:0 0 82px;font-weight:700;color:var(--accent);}
+
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;}
+.project-card{border:1px solid var(--border);border-radius:6px;padding:18px;}
+.project-card h3{font-size:15.5px;margin-bottom:8px;}
+.project-card p{font-size:13.5px;color:var(--muted);margin-bottom:12px;min-height:56px;}
+.project-card .tech span{font-size:11px;background:#f1f1f1;color:#555;padding:2px 8px;margin-right:6px;border-radius:10px;}
+.project-card a.repo-link{font-size:12.5px;font-weight:600;display:inline-block;margin-top:10px;}
+
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:24px;}
+.skill-cat h3{font-size:14.5px;margin-bottom:10px;color:var(--accent);}
+.skill-cat ul{list-style:none;font-size:13.5px;}
+.skill-cat li{padding:4px 0;border-bottom:1px dashed var(--border);}
+
+.timeline-item{padding:10px 0 18px;border-left:2px solid var(--border);padding-left:18px;margin-left:4px;position:relative;}
+.timeline-item::before{content:'';position:absolute;left:-6px;top:14px;width:10px;height:10px;border-radius:50%;background:var(--accent);}
+.timeline-item h3{font-size:15px;margin-bottom:2px;}
+.timeline-item .meta{font-size:12.5px;color:var(--muted);margin-bottom:6px;}
+.timeline-item p{font-size:13.5px;}
+
+footer{border-top:1px solid var(--border);text-align:center;padding:24px;font-size:12px;color:var(--muted);}
+
+@media(max-width:800px){
+  .layout{flex-direction:column;}
+  .sidebar{position:relative;top:0;flex:none;width:100%;}
+  .topnav{position:fixed;top:56px;right:0;background:#fff;flex-direction:column;
+    width:200px;padding:14px;gap:14px;border:1px solid var(--border);
+    transform:translateX(110%);transition:transform .2s;}
+  .topnav.open{transform:translateX(0);}
+  .menu-toggle{display:block;}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">HUNG DUY NGUYEN</div>
+    <button class="menu-toggle" id="menuBtn">&#9776;</button>
+    <nav class="topnav" id="topnav">
+      <a href="#about">About</a>
+      <a href="#awards">Awards &amp; Honors</a>
+      <a href="#news">News</a>
+      <a href="#publications">Publications</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="avatar"><img src="Hung_Duy_Nguyen.JPG" alt="Hung Duy Nguyen"></div>
+    <h1>Hung Duy Nguyen</h1>
+    <div class="tagline">Ph.D. Student &middot; Control &amp; Optimization</div>
+    <hr>
+    <ul class="info-list">
+      <li><span class="ic">&#128205;</span><span>Vienna, Austria</span></li>
+      <li><span class="ic">&#127963;</span><span>Automation &amp; Control Institute (ACIN), TU Wien</span></li>
+      <li><span class="ic">&#9993;</span><a href="mailto:nguyen@acin.tuwien.ac.at">nguyen@acin.tuwien.ac.at</a></li>
+      <li><span class="ic">&#127891;</span><a href="https://scholar.google.com/citations?user=AFgr84kAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a></li>
+      <li><span class="ic">&#128187;</span><a href="https://github.com/hungnguyenacin" target="_blank" rel="noopener">GitHub</a></li>
+    </ul>
+  </aside>
+
+  <main class="content">
+
+    <section id="about">
+      <h2>About</h2>
+      <ul class="bullets">
+        <li>I am a Ph.D. student at the Automation &amp; Control Institute (ACIN), Vienna University of Technology (TU Wien), Austria, working on modelling, estimation, and optimization for a hydrogen-mixture large internal combustion engine.</li>
+        <li>My work spans fuel quality estimation, hybrid physical and data-driven mean-value engine model, and optimal control for grid mode and island mode controls.</li>
+      </ul>
+      <div class="note">Placeholder: add previous degrees (B.Sc./M.Sc.), advisor name(s), and a personal photo &mdash; not available from public sources, left for you to fill in.</div>
+    </section>
+
+    <section id="awards">
+      <h2>Awards &amp; Honors</h2>
+      <div class="scroll-list">
+      <ul class="awards-list">
+        <li><span class="yr">2021&ndash;2023</span><span>The Scholarship at the Graduate School &mdash; Kyungpook National University, Daegu, South Korea</span></li>
+        <li><span class="yr">2020</span><span>The First &amp; Excellent Prize in the Students&rsquo; Scientific Research Competition &mdash; University of Transport and Communications, Hanoi, Vietnam. Title: Design the optimal controllers for active-suspension system on vehicle</span></li>
+        <li><span class="yr">2017&ndash;2020</span><span>Good &amp; Excellent Scholarships &mdash; University of Transport and Communications, Hanoi, Vietnam</span></li>
+        <li><span class="yr">2020</span><span>Certificate of participation in Featuring Shell Eco-Marathon Asia &mdash; Sepang, Malaysia</span></li>
+        <li><span class="yr">2020</span><span>The scholarship for excellence students awarded by the former student &mdash; The Faculty of Automotive Mechanical Engineering, Hanoi, Vietnam</span></li>
+      </ul>
+      </div>
+    </section>
+
+    <section id="news">
+      <h2>News</h2>
+      <div class="scroll-list">
+      <ul class="awards-list">
+        <li><span class="yr">May 2026</span><span>Our paper was accepted for publication in <i>International Journal of Robust and Nonlinear Control</i>.</span></li>
+        <li><span class="yr">Jul 2026</span><span>Our paper was accepted for presentation at the 10th International Conference on Control, Decision and Information Technologies (CoDIT).</span></li>
+        <li><span class="yr">2025</span><span>Our paper was accepted for publication in <i>IEEE Access</i> (Model Predictive Control-Based Optimal Speed Control for Connected and Autonomous Vehicles).</span></li>
+        <li><span class="yr">2025</span><span>Our paper was accepted for publication in <i>IEEE Access</i> (Robust Model Predictive Control-Based Recurrent Neural Networks for Autonomous Vehicles).</span></li>
+        <li><span class="yr">Sep 2024</span><span>Our paper was accepted for publication in <i>IEEE Transactions on Intelligent Vehicles</i>.</span></li>
+        <li><span class="yr">Jul 2024</span><span>Our paper was accepted for presentation at the American Control Conference (ACC).</span></li>
+        <li><span class="yr">Jul 2024</span><span>Our paper was accepted for presentation at the 10th International Conference on Control, Decision and Information Technologies (CoDIT).</span></li>
+        <li><span class="yr">Dec 2023</span><span>Our paper was accepted for publication in <i>Accident Analysis &amp; Prevention</i>.</span></li>
+        <li><span class="yr">Dec 2023</span><span>Our paper was accepted for publication in <i>International Journal of Control, Automation and Systems</i>.</span></li>
+        <li><span class="yr">Oct 2023</span><span>Our paper was accepted for publication in <i>IEEE Transactions on Vehicular Technology</i> (Linear Time-Varying MPC-Based Autonomous Emergency Steering Control).</span></li>
+        <li><span class="yr">Oct 2023</span><span>Our paper was accepted for presentation at the 23rd International Conference on Control, Automation and Systems (ICCAS).</span></li>
+        <li><span class="yr">Jul 2023</span><span>Our paper was accepted for publication in <i>IEEE Transactions on Vehicular Technology</i> (State-Constrained Lane Change Trajectory Planning).</span></li>
+        <li><span class="yr">2020</span><span>Our paper was accepted for publication in <i>Science &amp; Technology Development Journal</i>.</span></li>
+      </ul>
+      </div>
+    </section>
+
+    <section id="publications">
+      <h2>Publications</h2>
+
+      <div class="pub-year-heading">2026</div>
+      <div class="pub-item">
+        <div class="pub-thumb has-img"><img src="Offline Robust Model Predictive Control for Autonomous Vehicle Steering Systems Using LMI‐Based Optimization.png" alt=""></div>
+        <div class="pub-main">
+          <h3>Offline Robust Model Predictive Control for Autonomous Vehicle Steering Systems Using LMI-Based Optimization</h3>
+          <div class="authors">NN Nam, S Nam, <b>HD Nguyen</b>, S Kim, K Han</div>
+          <div class="venue">International Journal of Robust and Nonlinear Control, 36(8), 4384&ndash;4396 &middot; 1 citation</div>
+          <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=AFgr84kAAAAJ&citation_for_view=AFgr84kAAAAJ:u_35RYKgDlwC" target="_blank" rel="noopener">LINK</a>
+        </div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-thumb"></div>
+        <div class="pub-main">
+          <h3>Integrated Graph Search and Model Predictive Control for Smooth and Efficient Path Planning in Autonomous Vehicles</h3>
+          <div class="authors">DT Bui, NT Nguyen, <b>HD Nguyen</b>, D Bi, T Mihalj, A Eichberger</div>
+          <div class="venue">12th International Conference on Control, Decision and Information Technologies</div>
+          <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=AFgr84kAAAAJ&citation_for_view=AFgr84kAAAAJ:yD5IFk8b50cC" target="_blank" rel="noopener">LINK</a>
+        </div>
+      </div>
+
+      <div class="pub-year-heading">2025</div>
+      <div class="pub-item">
+        <div class="pub-thumb has-img"><img src="Model Predictive Control-Based Optimal Speed Control for Connected and Autonomous Vehicles in Signalized Road Networks.png" alt=""></div>
+        <div class="pub-main">
+          <h3>Model Predictive Control-Based Optimal Speed Control for Connected and Autonomous Vehicles in Signalized Road Networks</h3>
+          <div class="authors"><b>HD Nguyen</b>, TT Hung, TQ Duy, BS Hoon</div>
+          <div class="venue">IEEE Access, 13, 187888&ndash;187903</div>
+          <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=AFgr84kAAAAJ&citation_for_view=AFgr84kAAAAJ:3s1wT3WcHBgC" target="_blank" rel="noopener">LINK</a>
+        </div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-thumb has-img"><img src="Robust Model Predictive Control-Based Recurrent Neural Networks for Autonomous Vehicles in Avoidance Collisions.png" alt=""></div>
+        <div class="pub-main">
+          <h3>Robust Model Predictive Control-Based Recurrent Neural Networks for Autonomous Vehicles in Avoidance Collisions</h3>
+          <div class="authors"><b>HD Nguyen</b>, DT Le, TL Nguyen, MN Vu</div>
+          <div class="venue">IEEE Access, 13, 106115&ndash;106128 &middot; 1 citation</div>
+          <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=AFgr84kAAAAJ&citation_for_view=AFgr84kAAAAJ:zA6iFVUQeVQC" target="_blank" rel="noopener">LINK</a>
+        </div>
+      </div>
+
+      <div class="pub-year-heading">2024</div>
+      <div class="pub-item">
+        <div class="pub-thumb has-img"><img src="Safe trajectory optimization and efficient-offline robust model predictive control for autonomous vehicle lane change.png" alt=""></div>
+        <div class="pub-main">
+          <h3>Safe Trajectory Optimization and Efficient-Offline Robust Model Predictive Control for Autonomous Vehicle Lane Change</h3>
+          <div class="authors"><b>HD Nguyen</b>, D Kim, A Nguyen, K Han, MN Vu</div>
+          <div class="venue">IEEE Transactions on Intelligent Vehicles &middot; 10 citations</div>
+          <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=AFgr84kAAAAJ&citation_for_view=AFgr84kAAAAJ:rO6llkc54NcC" target="_blank" rel="noopener">LINK</a>
+        </div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-thumb has-img"><img src="Hierarchical motion planning and offline robust model predictive control for autonomous vehicles.png" alt=""></div>
+        <div class="pub-main">
+          <h3>Hierarchical Motion Planning and Offline Robust Model Predictive Control for Autonomous Vehicles</h3>
+          <div class="authors"><b>HD Nguyen</b>, MN Vu, NN Nam, K Han</div>
+          <div class="venue">2024 American Control Conference (ACC), 4936&ndash;4941 &middot; 5 citations</div>
+          <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=AFgr84kAAAAJ&citation_for_view=AFgr84kAAAAJ:maZDTaKrznsC" target="_blank" rel="noopener">LINK</a>
+        </div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-thumb"></div>
+        <div class="pub-main">
+          <h3>Validation of Adaptive Cruise Control Based on Model Predictive Control for Autonomous Vehicles in Real-Time System</h3>
+          <div class="authors">DT Bui, <b>HD Nguyen</b>, Z Gu, A Eichberger</div>
+          <div class="venue">2024 10th International Conference on Control, Decision and Information Technologies &middot; 5 citations</div>
+          <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=AFgr84kAAAAJ&citation_for_view=AFgr84kAAAAJ:roLk4NBRz8UC" target="_blank" rel="noopener">LINK</a>
+        </div>
+      </div>
+
+      <div class="pub-year-heading">2023</div>
+      <div class="pub-item">
+        <div class="pub-thumb has-img"><img src="Linear time-varying mpc-based autonomous emergency steering control for collision avoidance.png" alt=""></div>
+        <div class="pub-main">
+          <h3>Linear Time-Varying MPC-Based Autonomous Emergency Steering Control for Collision Avoidance</h3>
+          <div class="authors"><b>HD Nguyen</b>, D Kim, YS Son, K Han</div>
+          <div class="venue">IEEE Transactions on Vehicular Technology, 72(10), 12713&ndash;12727 &middot; 65 citations</div>
+          <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=AFgr84kAAAAJ&citation_for_view=AFgr84kAAAAJ:2osOgNQ5qMEC" target="_blank" rel="noopener">LINK</a>
+        </div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-thumb has-img"><img src="Risk-informed decision-making and control strategies for autonomous vehicles in emergency situations.png" alt=""></div>
+        <div class="pub-main">
+          <h3>Risk-Informed Decision-Making and Control Strategies for Autonomous Vehicles in Emergency Situations</h3>
+          <div class="authors"><b>HD Nguyen</b>, M Choi, K Han</div>
+          <div class="venue">Accident Analysis &amp; Prevention, 193, 107305 &middot; 41 citations</div>
+          <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=AFgr84kAAAAJ&citation_for_view=AFgr84kAAAAJ:UeHWp8X0CEIC" target="_blank" rel="noopener">LINK</a>
+        </div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-thumb has-img"><img src="Safe reinforcement learning-based driving policy design for autonomous vehicles on highways.png" alt=""></div>
+        <div class="pub-main">
+          <h3>Safe Reinforcement Learning-Based Driving Policy Design for Autonomous Vehicles on Highways</h3>
+          <div class="authors"><b>HD Nguyen</b>, K Han</div>
+          <div class="venue">International Journal of Control, Automation and Systems, 21(12), 4098&ndash;4110 &middot; 28 citations</div>
+          <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=AFgr84kAAAAJ&citation_for_view=AFgr84kAAAAJ:IjCSPb-OGe4C" target="_blank" rel="noopener">LINK</a>
+        </div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-thumb"></div>
+        <div class="pub-main">
+          <h3>State-Constrained Lane Change Trajectory Planning for Emergency Steering on Slippery Roads</h3>
+          <div class="authors">D Kim, <b>HD Nguyen</b>, K Han</div>
+          <div class="venue">IEEE Transactions on Vehicular Technology, 72(7), 8553&ndash;8565 &middot; 25 citations</div>
+          <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=AFgr84kAAAAJ&citation_for_view=AFgr84kAAAAJ:9yKSN-GCB0IC" target="_blank" rel="noopener">LINK</a>
+        </div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-thumb"></div>
+        <div class="pub-main">
+          <h3>Robust Model Predictive Control-Based Autonomous Steering System for Collision Avoidance</h3>
+          <div class="authors">NN Nam, <b>HD Nguyen</b>, K Han</div>
+          <div class="venue">2023 23rd International Conference on Control, Automation and Systems (ICCAS) &middot; 5 citations</div>
+          <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=AFgr84kAAAAJ&citation_for_view=AFgr84kAAAAJ:zYLM7Y9cAGgC" target="_blank" rel="noopener">LINK</a>
+        </div>
+      </div>
+
+      <div class="pub-year-heading">2020</div>
+      <div class="pub-item">
+        <div class="pub-thumb"></div>
+        <div class="pub-main">
+          <h3>Using an LQR Active Anti-Roll Bar System to Improve Road Safety of Tractor Semi-Trailers</h3>
+          <div class="authors">V Van Tan, ND Hung</div>
+          <div class="venue">Science &amp; Technology Development Journal, 23(3), 593&ndash;601 &middot; 2 citations</div>
+          <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=AFgr84kAAAAJ&citation_for_view=AFgr84kAAAAJ:u-x6o8ySG0sC" target="_blank" rel="noopener">LINK</a>
+        </div>
+      </div>
+
+      <p style="margin-top:16px;font-size:13px;">
+        Full list with citation metrics: <a href="https://scholar.google.com/citations?user=AFgr84kAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar profile &rarr;</a>
+      </p>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="projects-grid">
+        <div class="project-card">
+          <h3>Eco-Driving MPC for Signalized Intersections (GLOSA)</h3>
+          <p>MATLAB implementation of an MPC-based Green Light Optimal Speed Advisory controller for autonomous vehicles, formulated as a constrained QP.</p>
+          <div class="tech"><span>MATLAB</span><span>MPC</span></div>
+          <a class="repo-link" href="https://github.com/hungnguyenacin/Traffic-Control-and-Speed-Control" target="_blank" rel="noopener">View Repository &rarr;</a>
+        </div>
+        <div class="project-card">
+          <h3>MPC Speed Control for CAVs</h3>
+          <p>Companion implementation of eco-driving speed control for Connected and Autonomous Vehicles, accompanying the IEEE Access publication.</p>
+          <div class="tech"><span>MATLAB</span><span>Optimization</span></div>
+          <a class="repo-link" href="https://github.com/hungnguyenacin/MPC-Speed-Control-CAVs" target="_blank" rel="noopener">View Repository &rarr;</a>
+        </div>
+        <div class="project-card">
+          <h3>RL Algorithms in Meta-World Environments</h3>
+          <p>Implementation and evaluation of reinforcement learning algorithms on the Meta-World benchmark suite for continuous robotic control tasks.</p>
+          <div class="tech"><span>Python</span><span>RL</span></div>
+          <a class="repo-link" href="https://github.com/hungnguyenacin/RL-algorithms-in-Meta-world-environments" target="_blank" rel="noopener">View Repository &rarr;</a>
+        </div>
+        <div class="project-card">
+          <h3>Racing Car Benchmark</h3>
+          <p>Benchmark environment/setup related to autonomous racing car control, used for testing control and learning-based approaches.</p>
+          <div class="tech"><span>Control</span><span>Benchmarking</span></div>
+          <a class="repo-link" href="https://github.com/hungnguyenacin/Racing_car_benchmark" target="_blank" rel="noopener">View Repository &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Skills &amp; Tools</h2>
+      <div class="skills-grid">
+        <div class="skill-cat">
+          <h3>Programming</h3>
+          <ul><li>MATLAB / Simulink</li><li>Python</li></ul>
+        </div>
+        <div class="skill-cat">
+          <h3>Control &amp; Optimization</h3>
+          <ul><li>Model Predictive Control (MPC)</li><li>LMI / Robust Control</li><li>Quadratic Programming</li></ul>
+        </div>
+        <div class="skill-cat">
+          <h3>Machine Learning</h3>
+          <ul><li>Reinforcement Learning</li><li>Deep Learning</li></ul>
+        </div>
+        <div class="skill-cat">
+          <h3>Domain</h3>
+          <ul><li>Internal Combustion Engine</li><li>Autonomous &amp; Connected Vehicles</li><li>Autonomous Vehicles</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <h2>Education</h2>
+      <div class="timeline-item">
+        <h3>Ph.D. in Automation and Control (in progress)</h3>
+        <div class="meta">Vienna University of Technology (TU Wien) &middot; Vienna, Austria &middot; Oct. 2023 &ndash; Present</div>
+        <p>Thesis: Modeling and optimization-based control for data-driven hydrogen-natural gas internal combustion engine (on-going).</p>
+      </div>
+      <div class="timeline-item">
+        <h3>M.Sc. in Mechanical Engineering</h3>
+        <div class="meta">Kyungpook National University (KNU) &middot; Daegu, South Korea &middot; Aug. 2021 &ndash; Aug. 2023</div>
+        <p>Thesis: Risk-aware Decision-making and Control Strategies for Autonomous Vehicles.</p>
+      </div>
+      <div class="timeline-item">
+        <h3>B.Sc. in Mechanical Engineering (Automotive)</h3>
+        <div class="meta">University of Transport and Communications (UTC) &middot; Hanoi, Vietnam &middot; Aug. 2016 &ndash; Aug. 2020</div>
+        <p>Thesis: Research on controlling the active anti-roll bar system of Tractor Semi-Trailer using Linear Quadratic Regulator (LQR).</p>
+      </div>
+    </section>
+
+    <section id="contact" style="margin-bottom:20px;">
+      <h2>Contact</h2>
+      <p style="font-size:14px;">Open to research collaboration &mdash; reach out via GitHub or
